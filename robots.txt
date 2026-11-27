@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /source/js/
+Allow: /source/css/
+Disallow: /create_leads.sql
+Disallow: /n8n_workflow.json
+
+Sitemap: https://telephonyaii.web.app/sitemap.xml

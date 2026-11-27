@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Telephony.AI — AI-телефония и голосовые роботы для бизнеса | Asterisk, GPT-боты, CRM</title>
+    <meta name="description"
+        content="Telephony.AI — разработка AI-голосовых роботов на базе Asterisk и GPT для бизнеса. Автоматизация входящих и исходящих звонков, запись на приём, продажи, интеграция с AmoCRM и Bitrix24. IP-телефония под ключ.">
+    <meta name="keywords"
+        content="AI телефония, голосовой робот, голосовой робот для бизнеса, Asterisk настройка, GPT бот звонки, IP телефония для бизнеса, CRM интеграция телефонии, IVR меню, автоматизация звонков, автоматизация входящих звонков, SIP транки, голосовой ассистент, AmoCRM телефония, Bitrix24 телефония, AI оператор, робот для звонков, умная телефония">
+    <meta name="google-site-verification" content="5fSY-1wgS0vhQ1ne2l7WjzKDAPuGcsqcBXzyZoeEsBc">
+    <meta name="author" content="Telephony.AI">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://telephonyaii.web.app/">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="color-scheme" content="light">
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/og-image.png">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://telephonyaii.web.app/">
+    <meta property="og:title" content="Telephony.AI — AI-телефония и голосовые роботы для бизнеса">
+    <meta property="og:description"
+        content="Голосовой робот на базе GPT отвечает на звонки, записывает клиентов и продаёт — как живой оператор, только работает 24/7. Интеграция с AmoCRM и Bitrix24.">
+    <meta property="og:image" content="https://telephonyaii.web.app/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Telephony.AI — AI-телефония и голосовые роботы для бизнеса">
+    <meta property="og:site_name" content="Telephony.AI">
+    <meta property="og:locale" content="ru_RU">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Telephony.AI — AI-телефония и голосовые роботы для бизнеса">
+    <meta name="twitter:description"
+        content="Голосовой робот на базе GPT: автоматизация входящих и исходящих звонков, запись на приём, продажи. Интеграция с AmoCRM и Bitrix24.">
+    <meta name="twitter:image" content="https://telephonyaii.web.app/og-image.png">
+    <meta name="twitter:image:alt" content="Telephony.AI — AI-телефония и голосовые роботы для бизнеса">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="source/css/style.css">
+
+    <style>
+        /* --- Стили для секции AsterDash --- */
+        .asterdash-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        /* Убираем лишнее пространство перед блоком AsterDash */
+        #asterdash {
+            padding-top: 2rem;
+            /* Уменьшаем верхний отступ. Если все еще многовато, можно поставить 0 */
+        }
+
+        /* Приподнимаем саму картинку, чтобы она лучше выравнивалась с текстом */
+        .asterdash-visual {
+            margin-top: -2rem;
+        }
+
+        .tag-new {
+            background: rgba(16, 185, 129, 0.1);
+            color: #10b981;
+            /* Зеленый цвет для бейджа "Скоро запуск" */
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        /* 3D эффект для интриги */
+        .asterdash-visual {
+            perspective: 1200px;
+            padding: 2rem 0;
+            /* Место для тени */
+        }
+
+        .dashboard-mockup {
+            position: relative;
+            transform: rotateX(8deg) rotateY(-18deg) rotateZ(2deg);
+            /* Наклон */
+            transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.6s ease;
+            border-radius: 12px;
+            box-shadow:
+                -20px 30px 60px rgba(0, 0, 0, 0.5),
+                /* Глубокая тень */
+                0 0 40px rgba(37, 99, 235, 0.15);
+            /* Легкое синее свечение от бренда */
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            background: #11141a;
+            /* Цвет фона интерфейса */
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        /* При наведении картинка "выравнивается" к пользователю */
+        .dashboard-mockup:hover {
+            transform: rotateX(0deg) rotateY(0deg) rotateZ(0deg) scale(1.02);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 60px rgba(37, 99, 235, 0.25);
+        }
+
+        .dashboard-mockup img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        /* Блик на стекле поверх дашборда */
+        .mockup-glare {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right,
+                    rgba(255, 255, 255, 0) 0%,
+                    rgba(255, 255, 255, 0.05) 50%,
+                    rgba(255, 255, 255, 0) 100%);
+            transform: skewX(-25deg);
+            animation: glare 6s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes glare {
+            0% {
+                left: -100%;
+            }
+
+            20% {
+                left: 200%;
+            }
+
+            100% {
+                left: 200%;
+            }
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 992px) {
+            .asterdash-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+
+            .dashboard-mockup {
+                /* На мобилках делаем наклон чуть меньше, чтобы лучше читалось */
+                transform: rotateX(5deg) rotateY(-5deg) rotateZ(0deg);
+            }
+        }
+    </style>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Telephony.AI",
+      "url": "https://telephonyaii.web.app",
+      "logo": "https://telephonyaii.web.app/favicon.svg",
+      "image": "https://telephonyaii.web.app/og-image.png",
+      "description": "Разработка AI-голосовых роботов на базе Asterisk и GPT для автоматизации бизнес-телефонии. Настройка IP-телефонии, интеграция с CRM.",
+      "email": "bobov1190@gmail.com",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "email": "bobov1190@gmail.com",
+        "url": "https://t.me/telephony_dev",
+        "availableLanguage": ["Russian", "English"]
+      },
+      "sameAs": ["https://t.me/telephony_dev"],
+      "knowsAbout": ["AI-телефония", "Голосовые роботы", "Asterisk", "GPT", "IP-телефония", "AmoCRM", "Bitrix24"]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Telephony.AI",
+      "url": "https://telephonyaii.web.app",
+      "description": "AI-телефония и голосовые роботы для бизнеса",
+      "inLanguage": "ru",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://telephonyaii.web.app/?q={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "serviceType": "AI-телефония и голосовые роботы",
+      "provider": {
+        "@type": "Organization",
+        "name": "Telephony.AI",
+        "url": "https://telephonyaii.web.app"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "Россия"
+      },
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://telephonyaii.web.app/",
+        "servicePhone": {
+          "@type": "ContactPoint",
+          "contactType": "sales",
+          "email": "bobov1190@gmail.com"
+        }
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Услуги AI-телефонии",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Настройка IP-телефонии",
+              "description": "Развёртывание серверной АТС на базе Asterisk, подключение номеров, маршрутизация, запись звонков"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI-оператор на базе GPT",
+              "description": "Голосовой робот, который ведёт естественный диалог, записывает клиентов, консультирует и продаёт 24/7"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Интеграция с CRM",
+              "description": "Подключение телефонии к AmoCRM, Bitrix24 и другим системам через REST API с автосозданием лидов"
+            }
+          }
+        ]
+      }
+    }
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Что такое AI-телефония и как она работает?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AI-телефония — это интеграция языковых моделей (GPT) с сервером IP-телефонии Asterisk. Входящий звонок обрабатывается AI-ботом, который ведёт естественный диалог, понимает контекст и может записать на приём, ответить на вопросы или перевести на оператора." }
+        },
+        {
+          "@type": "Question",
+          "name": "Чем AI-бот отличается от обычного IVR-меню?",
+          "acceptedAnswer": { "@type": "Answer", "text": "IVR — это кнопочное меню: «нажмите 1, нажмите 2». AI-бот на базе GPT ведёт свободный диалог на естественном языке, понимает контекст и перебивания, уточняет детали и принимает решения. Клиент общается как с живым оператором." }
+        },
+        {
+          "@type": "Question",
+          "name": "С какими CRM-системами интегрируется AI-телефония?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AmoCRM, Bitrix24, и любые CRM-системы через REST API. Интеграция включает всплывающие карточки клиентов, автосоздание лидов и полную историю звонков в сделках." }
+        },
+        {
+          "@type": "Question",
+          "name": "Как быстро можно запустить голосового робота?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Базовая настройка IP-телефонии — 1-2 недели. Проект с AI-ботом на GPT — 3-4 недели. Корпоративные решения с глубокими интеграциями — от 4 недель." }
+        },
+        {
+          "@type": "Question",
+          "name": "Сколько звонков может обрабатывать AI-оператор?",
+          "acceptedAnswer": { "@type": "Answer", "text": "AI-оператор обрабатывает неограниченное количество одновременных звонков 24/7 без перерывов и выходных. В среднем наши клиенты обрабатывают в 3 раза больше звонков после внедрения AI-телефонии." }
+        }
+      ]
+    }
+    </script>
+
+    <script type="application/ld+json">
+    [
+      {
+        "@context": "https://schema.org",
+        "@type": "AudioObject",
+        "name": "AI-робот: продажа онлайн-курсов",
+        "description": "Демонстрация AI-голосового робота, который консультирует клиента по онлайн-курсам и записывает на обучение",
+        "contentUrl": "https://telephonyaii.web.app/source/audio_cases/course.mp3",
+        "encodingFormat": "audio/mpeg",
+        "inLanguage": "ru"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "AudioObject",
+        "name": "AI-робот: запись в клинику",
+        "description": "Демонстрация AI-голосового робота, который записывает пациента к врачу, подбирая свободное время",
+        "contentUrl": "https://telephonyaii.web.app/source/audio_cases/hospital.mp3",
+        "encodingFormat": "audio/mpeg",
+        "inLanguage": "ru"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "AudioObject",
+        "name": "AI-робот: оформление кредита",
+        "description": "Демонстрация AI-голосового робота, который собирает данные клиента и оформляет заявку на кредит в банке",
+        "contentUrl": "https://telephonyaii.web.app/source/audio_cases/bank.mp3",
+        "encodingFormat": "audio/mpeg",
+        "inLanguage": "ru"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "AudioObject",
+        "name": "AI-робот: диспетчер-логист",
+        "description": "Демонстрация AI-голосового робота, который договаривается о грузоперевозке, уточняет маршрут и условия доставки",
+        "contentUrl": "https://telephonyaii.web.app/source/audio_cases/logistics.mp3",
+        "encodingFormat": "audio/mpeg",
+        "inLanguage": "ru"
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "AudioObject",
+        "name": "AI-робот: продажа ремонтов под ключ",
+        "description": "Демонстрация AI-голосового робота, который консультирует клиента по ремонту квартир и записывает на замер",
+        "contentUrl": "https://telephonyaii.web.app/source/audio_cases/buildingservice.mp3",
+        "encodingFormat": "audio/mpeg",
+        "inLanguage": "ru"
+      }
+    ]
+    </script>
+</head>
+
+<body>
+
+    <header class="site-header" role="banner">
+        <div class="header-inner">
+            <a href="#hero" class="logo" aria-label="Telephony.AI — На главную">
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <path
+                        d="M50.333,2.553c-15.686,0-29.611,7.656-38.255,19.422c-1.293,1.632-2.424,3.398-3.371,5.277 C4.998,34.01,2.885,41.763,2.885,50.001c0,26.163,21.285,47.448,47.448,47.448s47.448-21.285,47.448-47.448 S76.496,2.553,50.333,2.553z M44.928,61.67c-7.897,0-14.322-6.506-14.322-14.503s6.425-14.503,14.322-14.503 S59.25,39.17,59.25,47.167S52.825,61.67,44.928,61.67z M44.928,28.412c-10.242,0-18.574,8.413-18.574,18.755 s8.332,18.755,18.574,18.755c0.116,0,0.228-0.016,0.343-0.018c-2.924,1.144-6.097,1.777-9.415,1.777 c-14.448,0-26.203-11.895-26.203-26.515c0-4.277,1.013-8.317,2.798-11.899c0.911-1.658,1.931-3.248,3.045-4.766 c4.808-6.003,12.147-9.85,20.36-9.85c14.011,0,25.488,11.185,26.171,25.192C59.196,33.132,52.599,28.412,44.928,28.412z" />
+                </svg>
+                <span class="logo-text">Telephony.AI</span>
+            </a>
+            <nav class="desktop-nav" aria-label="Основная навигация">
+                <a href="#hero">Главная</a>
+                <a href="#cases">Кейсы</a>
+                <a href="#services">Услуги</a>
+                <a href="#about">О нас</a>
+                <a href="#faq">FAQ</a>
+                <a href="#contact">Контакты</a>
+            </nav>
+            <a href="#contact" class="header-cta">Обсудить проект</a>
+            <button id="menu-toggle" class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                    stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div id="mobile-menu" class="mobile-menu" role="dialog" aria-label="Мобильное меню">
+        <button id="menu-close" class="menu-close" aria-label="Закрыть меню">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor"
+                stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+        </button>
+        <a href="#hero">Главная</a>
+        <a href="#cases">Кейсы</a>
+        <a href="#services">Услуги</a>
+        <a href="#about">О нас</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+        <a href="#contact" class="mobile-cta">Обсудить проект</a>
+    </div>
+
+    <main>
+        <!-- ═══ HERO ═════════════════════════════════════ -->
+        <section id="hero" class="hero" aria-labelledby="hero-heading">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <div class="hero-glow-2" aria-hidden="true"></div>
+
+            <div class="hero-slider-container">
+                <div class="hero-slider-track" id="hero-track">
+
+                    <div class="hero-slide">
+                        <div class="container hero-content">
+                            <div class="hero-badge fade-up">
+                                <span class="pulse" aria-hidden="true"></span>
+                                AI-телефония нового поколения
+                            </div>
+                            <h1 id="hero-heading" class="fade-up delay-1">
+                                Ваш AI-оператор,<br>
+                                <span class="gradient-text">который не спит.</span>
+                            </h1>
+                            <p class="hero-description fade-up delay-2">
+                                Голосовой робот на базе <strong>GPT</strong> отвечает на звонки, записывает клиентов,
+                                продаёт и
+                                консультирует — как живой оператор, только работает 24/7 и&nbsp;не&nbsp;просит отпуск.
+                            </p>
+                            <div class="hero-actions fade-up delay-3">
+                                <a href="#contact" class="btn-primary">Получить консультацию</a>
+                                <a href="#cases" class="btn-secondary">Послушать примеры</a>
+                                <a href="https://wa.me/77762236080?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%9C%D0%B5%D0%BD%D1%8F%20%D0%B8%D0%BD%D1%82%D0%B5%D1%80%D0%B5%D1%81%D1%83%D0%B5%D1%82%20%D0%98%D0%98%20%D0%BA%D0%BE%D0%BB%D0%BB-%D1%86%D0%B5%D0%BD%D1%82%D1%80.%20%D0%9C%D0%BE%D0%B6%D0%B5%D1%82%D0%B5%20%D1%80%D0%B0%D1%81%D1%81%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BF%D0%BE%D0%B4%D1%80%D0%BE%D0%B1%D0%BD%D0%B5%D0%B5"
+                                    class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                                        <path
+                                            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+                                    </svg>
+                                    Написать в WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-slide">
+                        <div class="container hero-content">
+                            <div class="hero-badge fade-up">
+                                <span class="pulse" aria-hidden="true" style="background: #10b981;"></span>
+                                <span style="color: #10b981;">Live Demo</span>
+                            </div>
+                            <h1 class="fade-up delay-1">
+                                Испытайте платформу<br>
+                                <span class="gradient-text">AsterDash Beta</span>
+                            </h1>
+                            <p class="hero-description fade-up delay-2">
+                                Создавайте собственных ИИ-агентов, управляйте номерами и слушайте записи звонков в нашем
+                                новом удобном интерфейсе. Попробуйте демку прямо сейчас!
+                            </p>
+                            <div class="hero-actions fade-up delay-3">
+                                <a href="https://qazdev-n8n.kz/demo_asterfull/" target="_blank" class="btn-primary">
+                                    Открыть демо-панель
+                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        style="margin-left: 8px;">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ CASES / AUDIO — сразу после hero, главный хук ═ -->
+        <section id="cases" class="section-padding" aria-labelledby="cases-heading">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-tag">Послушайте сами</span>
+                    <h2 id="cases-heading" class="section-title">Голосовой робот в деле — послушайте звонки</h2>
+                    <p class="section-subtitle">Это не скрипт и не IVR-меню. Это живой диалог AI с реальным клиентом.
+                    </p>
+                </div>
+
+                <div class="cases-grid">
+                    <article class="case-card fade-up delay-1">
+                        <div class="case-accent" aria-hidden="true"></div>
+                        <div class="case-header">
+                            <div class="case-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="case-title">Продажа онлайн-курсов</h3>
+                                <p class="case-desc">Бот отвечает на вопросы о программе и записывает на обучение</p>
+                            </div>
+                        </div>
+                        <div class="audio-player" data-src="source/audio_cases/course.mp3">
+                            <button class="play-btn" aria-label="Воспроизвести" type="button">
+                                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                                    style="display:none">
+                                    <rect x="6" y="4" width="4" height="16" />
+                                    <rect x="14" y="4" width="4" height="16" />
+                                </svg>
+                            </button>
+                            <div class="audio-track">
+                                <div class="audio-progress">
+                                    <div class="audio-fill"></div>
+                                </div>
+                                <div class="audio-waveform" aria-hidden="true"></div>
+                            </div>
+                            <span class="audio-time">0:00</span>
+                        </div>
+                        <div class="case-tags">
+                            <span class="case-tag">EdTech</span>
+                            <span class="case-tag">Продажи</span>
+                            <span class="case-tag">GPT-4</span>
+                        </div>
+                    </article>
+
+                    <article class="case-card fade-up delay-2">
+                        <div class="case-accent accent-green" aria-hidden="true"></div>
+                        <div class="case-header">
+                            <div class="case-icon icon-green">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="case-title">Запись в клинику</h3>
+                                <p class="case-desc">Пациент называет время — бот находит слот и записывает к врачу</p>
+                            </div>
+                        </div>
+                        <div class="audio-player" data-src="source/audio_cases/hospital.mp3">
+                            <button class="play-btn" aria-label="Воспроизвести" type="button">
+                                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                                    style="display:none">
+                                    <rect x="6" y="4" width="4" height="16" />
+                                    <rect x="14" y="4" width="4" height="16" />
+                                </svg>
+                            </button>
+                            <div class="audio-track">
+                                <div class="audio-progress">
+                                    <div class="audio-fill fill-green"></div>
+                                </div>
+                                <div class="audio-waveform" aria-hidden="true"></div>
+                            </div>
+                            <span class="audio-time">0:00</span>
+                        </div>
+                        <div class="case-tags">
+                            <span class="case-tag tag-green">Медицина</span>
+                            <span class="case-tag tag-green">Запись</span>
+                            <span class="case-tag tag-green">24/7</span>
+                        </div>
+                    </article>
+
+                    <article class="case-card fade-up delay-3">
+                        <div class="case-accent accent-violet" aria-hidden="true"></div>
+                        <div class="case-header">
+                            <div class="case-icon icon-violet">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="4" width="22" height="16" rx="2" ry="2" />
+                                    <line x1="1" y1="10" x2="23" y2="10" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="case-title">Оформление кредита</h3>
+                                <p class="case-desc">AI собирает данные клиента и оформляет заявку на кредит</p>
+                            </div>
+                        </div>
+                        <div class="audio-player" data-src="source/audio_cases/bank.mp3">
+                            <button class="play-btn" aria-label="Воспроизвести" type="button">
+                                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                                    style="display:none">
+                                    <rect x="6" y="4" width="4" height="16" />
+                                    <rect x="14" y="4" width="4" height="16" />
+                                </svg>
+                            </button>
+                            <div class="audio-track">
+                                <div class="audio-progress">
+                                    <div class="audio-fill fill-violet"></div>
+                                </div>
+                                <div class="audio-waveform" aria-hidden="true"></div>
+                            </div>
+                            <span class="audio-time">0:00</span>
+                        </div>
+                        <div class="case-tags">
+                            <span class="case-tag tag-violet">Финансы</span>
+                            <span class="case-tag tag-violet">Кредитование</span>
+                            <span class="case-tag tag-violet">Банк</span>
+                        </div>
+                    </article>
+
+                    <article class="case-card fade-up delay-1">
+                        <div class="case-accent accent-amber" aria-hidden="true"></div>
+                        <div class="case-header">
+                            <div class="case-icon icon-amber">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="3" width="15" height="13" />
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8" />
+                                    <circle cx="5.5" cy="18.5" r="2.5" />
+                                    <circle cx="18.5" cy="18.5" r="2.5" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="case-title">Диспетчер-логист</h3>
+                                <p class="case-desc">AI договаривается о грузоперевозке, уточняет маршрут и условия
+                                    доставки</p>
+                            </div>
+                        </div>
+                        <div class="audio-player" data-src="source/audio_cases/logistics.mp3">
+                            <button class="play-btn" aria-label="Воспроизвести" type="button">
+                                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                                    style="display:none">
+                                    <rect x="6" y="4" width="4" height="16" />
+                                    <rect x="14" y="4" width="4" height="16" />
+                                </svg>
+                            </button>
+                            <div class="audio-track">
+                                <div class="audio-progress">
+                                    <div class="audio-fill fill-amber"></div>
+                                </div>
+                                <div class="audio-waveform" aria-hidden="true"></div>
+                            </div>
+                            <span class="audio-time">0:00</span>
+                        </div>
+                        <div class="case-tags">
+                            <span class="case-tag tag-amber">Логистика</span>
+                            <span class="case-tag tag-amber">Грузоперевозки</span>
+                            <span class="case-tag tag-amber">Диспетчер</span>
+                        </div>
+                    </article>
+
+                    <article class="case-card fade-up delay-2">
+                        <div class="case-accent accent-rose" aria-hidden="true"></div>
+                        <div class="case-header">
+                            <div class="case-icon icon-rose">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                                    <polyline points="9 22 9 12 15 12 15 22" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="case-title">Продажа ремонтов под ключ</h3>
+                                <p class="case-desc">AI консультирует клиента по ремонту, уточняет объём работ и
+                                    записывает на замер</p>
+                            </div>
+                        </div>
+                        <div class="audio-player" data-src="source/audio_cases/buildingservice.mp3">
+                            <button class="play-btn" aria-label="Воспроизвести" type="button">
+                                <svg class="icon-play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                                    <polygon points="5,3 19,12 5,21" />
+                                </svg>
+                                <svg class="icon-pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"
+                                    style="display:none">
+                                    <rect x="6" y="4" width="4" height="16" />
+                                    <rect x="14" y="4" width="4" height="16" />
+                                </svg>
+                            </button>
+                            <div class="audio-track">
+                                <div class="audio-progress">
+                                    <div class="audio-fill fill-rose"></div>
+                                </div>
+                                <div class="audio-waveform" aria-hidden="true"></div>
+                            </div>
+                            <span class="audio-time">0:00</span>
+                        </div>
+                        <div class="case-tags">
+                            <span class="case-tag tag-rose">Ремонт</span>
+                            <span class="case-tag tag-rose">Строительство</span>
+                            <span class="case-tag tag-rose">Продажи</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ STATS — социальное доказательство после кейсов ═ -->
+        <section class="section-padding" aria-label="Преимущества">
+            <div class="container">
+                <div class="stats-bar fade-up">
+                    <div class="stat-item">
+                        <div class="stat-number">24/7</div>
+                        <div class="stat-label">Бот на линии без перерывов</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">x3</div>
+                        <div class="stat-label">Больше обработанных звонков</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">~2 нед</div>
+                        <div class="stat-label">От заявки до запуска</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ SERVICES — язык выгод, не технологий ═════ -->
+        <section id="services" class="section-padding" aria-labelledby="services-heading">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-tag">Что мы делаем</span>
+                    <h2 id="services-heading" class="section-title">Автоматизация звонков для&nbsp;бизнеса</h2>
+                    <p class="section-subtitle">Закрываем всю цепочку: от серверной телефонии до AI, который
+                        разговаривает с вашими клиентами.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service-card fade-up delay-1">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path
+                                    d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" />
+                            </svg>
+                        </div>
+                        <h3>Телефония под ключ</h3>
+                        <p>Разворачиваем серверную АТС, подключаем номера, настраиваем маршрутизацию и запись звонков.
+                            Вы получаете рабочую телефонию за&nbsp;дни, а не месяцы.</p>
+                        <ul class="service-features">
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Подключение любых номеров</li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Голосовое меню и очереди</li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Запись всех разговоров</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card fade-up delay-2">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z" />
+                            </svg>
+                        </div>
+                        <h3>AI-оператор на GPT</h3>
+                        <p>Создаём голосового бота, который понимает живую речь, отвечает по смыслу и выполняет задачи:
+                            запись, консультация, продажа — без скриптов и кнопок.</p>
+                        <ul class="service-features">
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Понимает контекст и перебивания
+                            </li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Обучается на вашем бизнесе</li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Работает 24/7 без выходных</li>
+                        </ul>
+                    </article>
+
+                    <article class="service-card fade-up delay-3">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.71" />
+                                <path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.71-1.71" />
+                            </svg>
+                        </div>
+                        <h3>Связка с вашей CRM</h3>
+                        <p>Каждый звонок автоматически попадает в AmoCRM, Bitrix24 или любую другую систему. Лиды
+                            создаются сами, история сохраняется.</p>
+                        <ul class="service-features">
+                            <li><span class="check" aria-hidden="true">&#10003;</span> AmoCRM, Bitrix24, REST API</li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Автосоздание лидов и сделок</li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Карточка клиента при звонке</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="asterdash" class="section-padding" aria-labelledby="asterdash-heading">
+            <div class="container">
+                <div class="asterdash-wrapper">
+                    <div class="asterdash-content fade-up">
+                        <span class="section-tag tag-new">Скоро запуск</span>
+                        <h2 id="asterdash-heading">Полный контроль с <br><span class="gradient-text">AsterDash</span>
+                        </h2>
+                        <p class="section-subtitle" style="margin-bottom: 2rem;">
+                            SaaS-платформа для самостоятельного управления вашим ИИ-колл-центром. Создавайте собственных
+                            агентов, привязывайте номера и слушайте записи в едином интерфейсе.
+                        </p>
+
+                        <ul class="service-features" style="margin-bottom: 2.5rem;">
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Real-time мониторинг звонков
+                                (WebSocket)</li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> Создание и управление AI-ботами
+                            </li>
+                            <li><span class="check" aria-hidden="true">&#10003;</span> История CDR и прослушивание
+                                записей</li>
+                        </ul>
+
+                        <a href="https://qazdev-n8n.kz/demo_asterfull/" class="btn-primary">
+                            Попробовать демку бесплатно
+                        </a>
+                    </div>
+
+                    <div class="asterdash-visual fade-up delay-2">
+                        <div class="dashboard-mockup">
+                            <div class="mockup-glare"></div>
+                            <img src="interfacedemo.png" alt="Интерфейс платформы AsterDash" loading="lazy">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ HOW IT WORKS ═════════════════════════════ -->
+        <section id="process" class="process-section section-padding" aria-labelledby="process-heading">
+            <div class="bg-grid" aria-hidden="true"></div>
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-tag">Как это работает</span>
+                    <h2 id="process-heading" class="section-title">Запуск AI-телефонии за&nbsp;3&nbsp;шага</h2>
+                    <p class="section-subtitle">Без бюрократии. Вы описываете задачу — мы делаем.</p>
+                </div>
+
+                <div class="process-grid">
+                    <div class="process-card fade-up delay-1">
+                        <div class="process-number" aria-hidden="true">1</div>
+                        <h3>Вы рассказываете задачу</h3>
+                        <p>Какие звонки нужно автоматизировать, какую CRM используете, какие сценарии важны. Мы
+                            предложим решение и сроки.</p>
+                    </div>
+                    <div class="process-card fade-up delay-2">
+                        <div class="process-number" aria-hidden="true">2</div>
+                        <h3>Мы собираем и тестируем</h3>
+                        <p>Настраиваем телефонию, обучаем AI на ваших сценариях, подключаем CRM. Вы слушаете тестовые
+                            звонки и даёте фидбек.</p>
+                    </div>
+                    <div class="process-card fade-up delay-3">
+                        <div class="process-number" aria-hidden="true">3</div>
+                        <h3>Запускаем на реальный трафик</h3>
+                        <p>Плавно переводим звонки на AI-бота. Следим за качеством, дообучаем и предоставляем аналитику
+                            по каждому разговору.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ ABOUT — без пустой заглушки ══════════════ -->
+        <section id="about" class="section-padding" aria-labelledby="about-heading">
+            <div class="container">
+                <div class="about-content fade-up">
+                    <span class="section-tag">О нас</span>
+                    <h2 id="about-heading">Мы делаем телефонию<br>умной, а не сложной.</h2>
+                    <p>Наша команда на стыке двух миров: надёжная IP-телефония Asterisk и современные языковые модели от
+                        OpenAI. Мы не продаём «настройку АТС» — мы создаём системы, где AI реально решает задачи вашего
+                        бизнеса.</p>
+                    <div class="about-features">
+                        <div class="about-feature-item"><span class="dot" aria-hidden="true"></span> Asterisk / FreePBX
+                        </div>
+                        <div class="about-feature-item"><span class="dot" aria-hidden="true"></span> GPT-4o / LLM</div>
+                        <div class="about-feature-item"><span class="dot" aria-hidden="true"></span> AmoCRM / Bitrix24
+                        </div>
+                        <div class="about-feature-item"><span class="dot" aria-hidden="true"></span> SIP / VoIP</div>
+                        <div class="about-feature-item"><span class="dot" aria-hidden="true"></span> n8n / Webhooks
+                        </div>
+                        <div class="about-feature-item"><span class="dot" aria-hidden="true"></span> Мониторинг 24/7
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ FAQ ══════════════════════════════════════ -->
+        <section id="faq" class="section-padding" aria-labelledby="faq-heading">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-tag">Вопросы</span>
+                    <h2 id="faq-heading" class="section-title">Вопросы про голосовых роботов</h2>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item fade-up">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Чем ваш бот отличается от обычного IVR-меню?</span>
+                            <span class="icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" role="region">
+                            <div class="faq-answer-inner">IVR — это «нажмите 1, нажмите 2». Наш AI-бот ведёт свободный
+                                диалог на естественном языке. Он понимает контекст, может уточнять детали, обрабатывать
+                                перебивания и принимать решения. Для клиента разговор выглядит как общение с живым
+                                оператором.</div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item fade-up delay-1">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Какие задачи может решать AI-оператор?</span>
+                            <span class="icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" role="region">
+                            <div class="faq-answer-inner">Запись на приём, консультация по товарам и услугам, приём
+                                заказов, подтверждение бронирований, сбор данных для заявок (кредит, страховка),
+                                маршрутизация на нужного специалиста. По сути — всё, что сейчас делает ваш оператор по
+                                скрипту.</div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item fade-up delay-2">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>С какими CRM вы интегрируетесь?</span>
+                            <span class="icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" role="region">
+                            <div class="faq-answer-inner">AmoCRM, Bitrix24, а также любые системы через REST API.
+                                Интеграция включает всплывающие карточки клиентов при звонке, автоматическое создание
+                                лидов и полную историю звонков в сделках.</div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item fade-up delay-3">
+                        <button class="faq-question" aria-expanded="false">
+                            <span>Как быстро можно запустить?</span>
+                            <span class="icon" aria-hidden="true">+</span>
+                        </button>
+                        <div class="faq-answer" role="region">
+                            <div class="faq-answer-inner">Базовая телефония — 1-2 недели. Проект с AI-ботом — 3-4
+                                недели. Корпоративные решения — от 4 недель. Сроки зависят от сложности сценариев и
+                                количества интеграций.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ═══ CTA ══════════════════════════════════════ -->
+        <section class="cta-section section-padding" aria-label="Призыв к действию">
+            <div class="glow" aria-hidden="true"></div>
+            <div class="container" style="position:relative; z-index:1;">
+                <h2 class="fade-up">Автоматизируйте звонки —<br>клиенты уже ждут.</h2>
+                <p class="fade-up delay-1">Пока вы читаете это — кто-то не дозвонился. Давайте это исправим.</p>
+                <a href="#contact" class="btn-cta fade-up delay-2">Обсудить проект</a>
+            </div>
+        </section>
+
+        <!-- ═══ CONTACT ══════════════════════════════════ -->
+        <section id="contact" class="section-padding" aria-labelledby="contact-heading">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <span class="section-tag">Контакты</span>
+                    <h2 id="contact-heading" class="section-title">Закажите AI-телефонию для бизнеса</h2>
+                    <p class="section-subtitle">Опишите, что хотите автоматизировать — мы ответим в течение пары часов.
+                    </p>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-form-card fade-up delay-1">
+                        <form id="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="field-name" class="form-label">Ваше имя</label>
+                                <input id="field-name" name="name" type="text" class="form-input"
+                                    placeholder="Как к вам обращаться?" autocomplete="name">
+                                <p id="err-name" class="err-msg">Введите ваше имя</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="field-contact" class="form-label">Email или Telegram</label>
+                                <input id="field-contact" name="contact" type="text" class="form-input"
+                                    placeholder="Куда ответить?" autocomplete="email">
+                                <p id="err-contact" class="err-msg">Введите email или Telegram</p>
+                            </div>
+                            <div class="form-group">
+                                <label for="field-message" class="form-label">Задача</label>
+                                <textarea id="field-message" name="message" class="form-input"
+                                    placeholder="Какие звонки хотите автоматизировать?"></textarea>
+                            </div>
+
+                            <div id="form-success" class="form-alert">Заявка принята! Свяжемся с вами в течение 2 часов.
+                            </div>
+                            <div id="form-error" class="form-alert">Что-то пошло не так. Попробуйте ещё раз или напишите
+                                нам напрямую.</div>
+
+                            <button id="submit-btn" type="button" class="form-submit">
+                                <span class="btn-label">Отправить</span>
+                                <span class="spinner" aria-hidden="true"></span>
+                            </button>
+                            <p class="form-note">Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.</p>
+                        </form>
+                    </div>
+
+                    <div class="contact-info fade-up delay-2">
+                        <h3>Или напишите напрямую</h3>
+                        <div class="contact-item">
+                            <div class="contact-item-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                                    <polyline points="22,6 12,13 2,6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Email</div>
+                                <a href="mailto:bobov1190@gmail.com" class="contact-item-value">bobov1190@gmail.com</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path
+                                        d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="contact-item-label">Telegram</div>
+                                <a href="https://t.me/telephony_dev" class="contact-item-value" target="_blank"
+                                    rel="noopener noreferrer">@telephony_dev</a>
+                            </div>
+                        </div>
+
+                        <div class="contact-cta-box">
+                            <h4>Ответим быстро</h4>
+                            <p>Обычно в течение 2 часов в рабочее время. По срочным вопросам — пишите в Telegram.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#hero" class="logo" style="color:#fff" aria-label="Telephony.AI">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <path
+                                d="M50.333,2.553c-15.686,0-29.611,7.656-38.255,19.422c-1.293,1.632-2.424,3.398-3.371,5.277 C4.998,34.01,2.885,41.763,2.885,50.001c0,26.163,21.285,47.448,47.448,47.448s47.448-21.285,47.448-47.448 S76.496,2.553,50.333,2.553z M44.928,61.67c-7.897,0-14.322-6.506-14.322-14.503s6.425-14.503,14.322-14.503 S59.25,39.17,59.25,47.167S52.825,61.67,44.928,61.67z M44.928,28.412c-10.242,0-18.574,8.413-18.574,18.755 s8.332,18.755,18.574,18.755c0.116,0,0.228-0.016,0.343-0.018c-2.924,1.144-6.097,1.777-9.415,1.777 c-14.448,0-26.203-11.895-26.203-26.515c0-4.277,1.013-8.317,2.798-11.899c0.911-1.658,1.931-3.248,3.045-4.766 c4.808-6.003,12.147-9.85,20.36-9.85c14.011,0,25.488,11.185,26.171,25.192C59.196,33.132,52.599,28.412,44.928,28.412z" />
+                        </svg>
+                        <span class="logo-text">Telephony.AI</span>
+                    </a>
+                    <p>AI-телефония для бизнеса: голосовые роботы на базе GPT и Asterisk. Автоматизация входящих и
+                        исходящих звонков, интеграция с AmoCRM и Bitrix24.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#cases">Кейсы</a></li>
+                        <li><a href="#services">Услуги</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Контакты</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:bobov1190@gmail.com">bobov1190@gmail.com</a></li>
+                        <li><a href="https://t.me/telephony_dev" target="_blank" rel="noopener noreferrer">Telegram:
+                                @telephony_dev</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024&ndash;2026 Telephony.AI</p>
+                <p>AI-телефония, голосовые роботы, IP-телефония, автоматизация звонков</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="source/js/main.js"></script>
+</body>
+
+</html>
